@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZS MOTOHAUS — Premium Bike Showroom</title>
+  <meta name="description" content="ZS MOTOHAUS — A premium, single‑page bike showroom website in a black & gold theme. Responsive, fast, and easy to edit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;          /* near black */
+      --card: #111214;        /* deep gray */
+      --muted: #b9b9c2;       /* muted text */
+      --text: #f7f7fb;        /* main text */
+      --gold: #d4af37;        /* classic gold */
+      --gold-2: #ffdf6e;      /* soft highlight gold */
+      --accent: #27e1a0;      /* green accent for ticks */
+      --ring: rgba(212, 175, 55, .38);
+      --shadow: 0 12px 34px rgba(0,0,0,.38);
+      --radius: 18px;
+      --gap: clamp(14px, 2vw, 22px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.12), transparent),
+        radial-gradient(900px 420px at -10% 10%, rgba(255,223,110,.10), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .grid { display: grid; gap: var(--gap); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 999px; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #1a1200; border: none; cursor: pointer; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, .25);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(212,175,55,.38); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,10,11,.78), rgba(10,10,11,.45));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px; }
+
+    /* UNIVERSAL LOGO (inline SVG so it always displays) */
+    .logo { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; display: grid; place-items:center; background: transparent; }
+    .brand svg { display:block; width: 40px; height: 40px; filter: drop-shadow(0 4px 10px rgba(212,175,55,.35)); }
+
+    nav ul { list-style: none; display: flex; gap: 18px; padding: 0; margin: 0; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; opacity: .9; font-weight: 600; }
+    nav a:hover { opacity: 1; color: var(--gold-2); }
+
+    /* Mobile menu */
+    .menu-btn { display:none; background:transparent; border:none; color:var(--text); font-size:22px; }
+    @media (max-width: 860px) {
+      nav ul { display:none; position:absolute; right:4%; top:64px; background: var(--card); padding: 14px; border-radius: var(--radius); box-shadow: var(--shadow); border:1px solid rgba(255,255,255,.06); }
+      nav ul.open { display:flex; flex-direction: column; width: min(260px, 86vw); }
+      .menu-btn { display:block; }
+    }
+
+    /* Hero */
+    .hero { padding: 88px 0 56px; }
+    .hero .wrap { display:grid; gap: var(--gap); grid-template-columns: 1.1fr .9fr; align-items:center; }
+    .headline { font-size: clamp(32px, 5vw, 56px); line-height: 1.06; font-weight: 900; letter-spacing: -0.5px; }
+    .headline .grad { background: linear-gradient(135deg, var(--gold), var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { font-size: clamp(15px, 2.2vw, 18px); color: var(--muted); }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top: 16px; }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .hero-img { aspect-ratio: 4/3; border-radius: var(--radius); background: #0f0f10; position: relative; overflow: hidden; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.08); opacity:.96; }
+    .hero-img::after { content:""; position:absolute; inset:0; background: radial-gradient(600px 220px at 70% 8%, rgba(212,175,55,.18), transparent); mix-blend: screen; }
+
+    @media (max-width: 980px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { display:flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .section-head h2 { margin: 0; font-size: clamp(26px, 4vw, 36px); }
+    .muted { color: var(--muted); }
+
+    /* Bikes (Portfolio-style) */
+    .filters { display:flex; gap:8px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 12px; border-radius: 999px; border:1px solid rgba(255,255,255,.12); background: transparent; color: var(--text); cursor:pointer; font-weight:600; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #221800; border: none; }
+
+    .bikes { grid-template-columns: repeat(3, 1fr); }
+    .bike {
+      position:relative; border-radius: calc(var(--radius) + 4px); overflow: hidden; border:1px solid rgba(255,255,255,.08);
+      background: var(--card); box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease;
+    }
+    .bike:hover { transform: translateY(-4px); border-color: var(--ring); }
+    .bike img { width:100%; height: 220px; object-fit: cover; display:block; filter: saturate(1.06) contrast(1.04); }
+    .bike .meta { padding: 12px 14px 14px; display:grid; gap:8px; }
+    .badge { display:inline-flex; gap:8px; align-items:center; font-size: 12px; padding:6px 10px; border-radius: 999px; border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); }
+    .price-tag { font-weight: 800; color: var(--gold-2); }
+
+    @media (max-width: 980px) { .bikes { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .bikes { grid-template-columns: 1fr; } }
+
+    /* About / Testimonials split */
+    .about { display:grid; grid-template-columns: 1.2fr .8fr; gap: var(--gap); }
+    .quote { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.08); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stars { letter-spacing: 2px; color: var(--gold-2); }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-2)); }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+
+    /* Contact */
+    form { display:grid; gap: 12px; }
+    .field { display:grid; gap: 6px; }
+    input, textarea { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); padding: 12px 14px; border-radius: 12px; color: var(--text); outline: none; }
+    input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.18); }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(255,255,255,.06); padding: 32px 0; color: var(--muted); }
+
+    /* Fade-up animation */
+    [data-reveal] { opacity: 0; transform: translateY(10px); transition: .5s ease; }
+    [data-reveal].show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- INLINE SVG UNIVERSAL LOGO: stylized wheel + wings in gold so it never fails to load -->
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Universal Bike Logo">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#d4af37" offset="0"/>
+                <stop stop-color="#ffdf6e" offset="1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="28" fill="none" stroke="url(#g)" stroke-width="4"/>
+            <circle cx="32" cy="32" r="10" fill="none" stroke="url(#g)" stroke-width="4"/>
+            <path d="M6 28c8 0 12-8 26-8M58 36c-8 0-12 8-26 8" stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>ZS MOTOHAUS</span>
+      </div>
+      <nav>
+        <button class="menu-btn" aria-label="Open Menu">☰</button>
+        <ul id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#bikes">Bikes</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container wrap">
+      <div>
+        <div class="badge" data-reveal>🏍️ Premium Showroom</div>
+        <h1 class="headline" data-reveal style="transition-delay:.08s">Discover <span class="grad">Performance</span> & Prestige.</h1>
+        <p class="sub" data-reveal style="transition-delay:.12s">From street sports to cruisers and electrics — curated bikes with verified history and flexible financing.</p>
+        <div class="cta" data-reveal style="transition-delay:.16s">
+          <a class="btn" href="#bikes">Explore Bikes</a>
+          <a class="btn ghost" href="#contact">Book a Test Ride</a>
+        </div>
+        <div class="grid" style="margin-top:16px; grid-template-columns: repeat(3, 1fr);" data-reveal>
+          <div class="hero-card">⚡ Fast approvals</div>
+          <div class="hero-card">🛡️ Certified inspection</div>
+          <div class="hero-card">🧩 Easy upgrades</div>
+        </div>
+      </div>
+      <div class="hero-img" aria-hidden="true" data-reveal style="transition-delay:.12s">
+        <img alt="Superbike in studio lighting" src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?q=80&w=1600&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </main>
+
+  <section id="bikes">
+    <div class="container">
+      <div class="section-head">
+        <h2>Available Bikes</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="sport">Sport</button>
+          <button class="filter-btn" data-filter="cruiser">Cruiser</button>
+          <button class="filter-btn" data-filter="tourer">Tourer</button>
+          <button class="filter-btn" data-filter="electric">Electric</button>
+        </div>
+      </div>
+      <div class="grid bikes" id="bikeGrid">
+        <!-- Bike cards (replace with your inventory) -->
+        <article class="bike" data-cat="sport" data-reveal>
+          <img alt="Sport bike" src="harley-davidson-eeTJKC_wz34-unsplash.jpg.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>Nova R600</strong>
+              <span class="price-tag">$7,999</span>
+            </div>
+            <div class="muted">599cc • 92 HP • ABS • 0–100 in 3.5s</div>
+            <div class="badge">Sport</div>
+          </div>
+        </article>
+
+        <article class="bike" data-cat="cruiser" data-reveal style="transition-delay:.06s">
+          <img alt="Cruiser bike" src="roadking.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>RoadKing 900</strong>
+              <span class="price-tag">$10,490</span>
+            </div>
+            <div class="muted">903cc • Torque-rich • LED • Quickshift</div>
+            <div class="badge">Cruiser</div>
+          </div>
+        </article>
+
+        <article class="bike" data-cat="Cruiser" data-reveal style="transition-delay:.12s">
+          <img alt="Cruiser bike" src="tim-meyer-2LTMNCN4nEg-unsplash.jpg.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>Harley Davidson</strong>
+              <span class="price-tag">$9,250</span>
+            </div>
+            <div class="muted">52 mpg Fuel Economy • 91HP Horsepower • 27.1in. Seat Height, Laden</div>
+            <div class="badge">Cruiser</div>
+          </div>
+        </article>
+
+        <article class="bike" data-cat="tourer" data-reveal>
+          <img alt="Tourer bike" src="atlas.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>Atlas 1200 GT</strong>
+              <span class="price-tag">$12,990</span>
+            </div>
+            <div class="muted">1170cc • Heated grips • TFT • Cruise</div>
+            <div class="badge">Tourer</div>
+          </div>
+        </article>
+
+        <article class="bike" data-cat="sport" data-reveal style="transition-delay:.06s">
+          <img alt="Sport bike 2" src="blade.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>Blade 750</strong>
+              <span class="price-tag">$8,690</span>
+            </div>
+            <div class="muted">749cc • Slipper clutch • Traction</div>
+            <div class="badge">Sport</div>
+          </div>
+        </article>
+
+        <article class="bike" data-cat="cruiser" data-reveal style="transition-delay:.12s">
+          <img alt="Cruiser bike 2" src="heritage.jpg" />
+          <div class="meta">
+            <div style="display:flex; justify-content: space-between; align-items:center; gap:8px;">
+              <strong>Heritage 1100</strong>
+              <span class="price-tag">$11,750</span>
+            </div>
+            <div class="muted">1103cc • Classic looks • Modern tech</div>
+            <div class="badge">Cruiser</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About ZS MOTOHAUS</h2>
+        <p class="muted">Trusted bikes, transparent pricing, and an enthusiast crew.</p>
+      </div>
+      <div class="about">
+        <div>
+          <p>We’re riders first. ZS MOTOHAUS curates new and certified pre‑owned motorcycles with thorough inspection and service history. Whether you crave track days, long tours, or city commutes, we match you to the perfect machine.</p>
+          <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 12px;">
+            <div class="hero-card">🔧 50‑point inspection</div>
+            <div class="hero-card">💳 Flexible finance</div>
+            <div class="hero-card">🛠️ Service & parts</div>
+          </div>
+        </div>
+        <div class="quote">
+          <h3>What riders say</h3>
+          <p class="muted">“Smooth buying process and honest recommendations. The team even tuned the suspension for my weight before delivery.”</p>
+          <div style="display:flex; align-items:center; gap:12px; margin-top:10px">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <strong>Hamza Qureshi</strong>
+              <div class="muted">Karachi</div>
+              <div class="stars" aria-hidden="true">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact & Test Ride</h2>
+        <p class="muted">We usually reply within a few hours.</p>
+      </div>
+      <div class="grid" style="grid-template-columns: 1.1fr .9fr; gap: var(--gap);">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" placeholder="e.g., Muhammad Ali" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="0300 1234567" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Which bike are you interested in?" required></textarea>
+          </div>
+          <div>
+            <button class="btn" type="submit">Send message</button>
+            <span id="formStatus" class="muted" style="margin-left:10px"></span>
+          </div>
+        </form>
+        <div class="quote" style="padding:0; overflow: hidden;">
+          <!-- Map placeholder (replace src with your showroom embed) -->
+          <iframe title="Map" width="100%" height="100%" style="min-height: 320px; border:0; display:block;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28936.033777221593!2d67.033!3d24.86!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMotorcycle%20Showroom!5e0!3m2!1sen!2sPK!4v1680000000000"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div class="muted">© <span id="year"></span> ZS MOTOHAUS. All rights reserved.</div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <a href="#home" class="muted" style="text-decoration:none">Top ↑</a>
+        <span aria-hidden="true" style="opacity:.35">|</span>
+        <a class="muted" style="text-decoration:none" href="#">Instagram</a>
+        <a class="muted" style="text-decoration:none" href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => menu.classList.toggle('open'));
+
+    // Simple reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Bike filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.bike');
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const show = f === 'all' || card.dataset.cat === f;
+        card.style.display = show ? 'block' : 'none';
+      });
+    }));
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        statusEl.textContent = 'Please fill required fields correctly.';
+        return;
+      }
+      statusEl.textContent = 'Sending…';
+      setTimeout(() => {
+        statusEl.textContent = 'Thanks! We will contact you shortly.';
+        form.reset();
+      }, 800);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
